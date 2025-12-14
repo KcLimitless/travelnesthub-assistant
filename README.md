@@ -1,5 +1,7 @@
 🌍 About TravelNestHub Assistant
 
+![Chatflow](screenshots/chatflow2.png)
+
 TravelNestHub Assistant is an AI-powered multi-lingual conversational travel assistant built with Flowise and designed to support travel research, customer assistance, and question answering, see website: https://travelnesthub.com.
 It serves as an intelligent digital guide for users by providing accurate, transparent, and context-aware responses related to flights, travel tools, affiliate booking processes, and general travel information.
 
@@ -60,6 +62,8 @@ Suggests short, relevant follow-up questions to guide users and reduce confusion
 
 OpenAI Whisper
 Converts multilingual voice input into text, enabling speech-based interaction.
+
+![Chatflow](screenshots/speech-text.png)
 
 🎯 Design Philosophy
 
