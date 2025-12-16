@@ -1,118 +1,126 @@
-🌍 About TravelNestHub Assistant
+# TravelNestHub Assistant
 
-![Chatflow](screenshots/chatflow2.png)
+[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-blue)](https://travelnesthub.com)
+[![Built with Flowise](https://img.shields.io/badge/Built%20with-Flowise-orange)](https://flowiseai.com)
 
-TravelNestHub Assistant is an AI-powered multi-lingual conversational travel assistant built with Flowise and designed to support travel research, customer assistance, and question answering, see website: https://travelnesthub.com.
-It serves as an intelligent digital guide for users by providing accurate, transparent, and context-aware responses related to flights, travel tools, affiliate booking processes, and general travel information.
+An AI-powered multilingual conversational travel assistant designed to provide accurate, transparent, and context-aware responses for travel research, customer assistance, and question answering. Visit the live assistant at [TravelNestHub](https://travelnesthub.com).
 
-The assistant leverages a Retrieval-Augmented Generation (RAG) architecture combined with tool-based reasoning, short-term conversational memory, multilingual speech-to-text, and automated follow-up question generation to deliver a high-quality, user-friendly experience.
-The chatbot is deployed on Render and integrated into the TravelNestHub platform.
+## Table of Contents
 
-🧠 Knowledge Base & Retrieval Architecture
+- [About](#about)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Technology Stack](#technology-stack)
+- [Usage](#usage)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [License](#license)
 
-The TravelNestHub Assistant uses a vector-based knowledge system to ground its responses in reliable and structured information.
+## About
 
-Knowledge Base Creation
+TravelNestHub Assistant serves as an intelligent digital guide, leveraging Retrieval-Augmented Generation (RAG) with tool-based reasoning, conversational memory, multilingual speech-to-text, and automated follow-up generation. It is deployed on Render and integrated into the TravelNestHub platform.
 
-Travel-related documents, FAQs, and reference materials are processed using a Recursive Character Text Splitter, which breaks long documents into semantically meaningful chunks.
+![Chatflow Diagram](screenshots/chatflow2.png)
 
-Each text chunk is converted into numerical embeddings using OpenAI’s text-embedding-3-small model.
+## Features
 
-These embeddings are stored in a Pinecone vector database, enabling efficient semantic search and similarity matching.
+- **Multilingual Support**: Handles queries in multiple languages with speech-to-text capabilities.
+- **RAG Architecture**: Grounds responses in a vector-based knowledge base for accuracy.
+- **Conversational Memory**: Maintains context across interactions using buffer window memory.
+- **Tool Integration**: Uses agents and retrievers for dynamic information retrieval.
+- **Follow-Up Suggestions**: Generates relevant follow-up questions to enhance user experience.
+- **Voice Input**: Supports voice queries via OpenAI Whisper.
 
-This approach allows the assistant to retrieve relevant information even when user questions are phrased differently from the original source text.
+## Architecture
 
-🔍 How the Assistant Accesses Knowledge
+### Knowledge Base & Retrieval
 
-When a user asks a question:
+The assistant uses a vector-based system for reliable information retrieval:
 
-The Tool Agent evaluates the intent of the query.
+- **Knowledge Base Creation**: Documents are split into chunks using Recursive Character Text Splitter.
+- **Embeddings**: Chunks are embedded with OpenAI's text-embedding-3-small model.
+- **Storage**: Embeddings are stored in Pinecone for efficient semantic search.
 
-If additional context or factual grounding is required, the agent invokes the Retriever Tool.
+### How It Works
 
-The Retriever performs a similarity search in Pinecone to fetch the most relevant document chunks.
+1. **Query Evaluation**: The Tool Agent assesses the user's intent.
+2. **Retrieval**: If needed, the Retriever Tool fetches relevant chunks from Pinecone.
+3. **Response Generation**: GPT-4o generates responses using retrieved context and conversation history.
 
-Retrieved content is injected into the prompt context and passed to the language model.
+### Workflow Overview
 
-The final response is generated using GPT-4o, ensuring answers are accurate, grounded, and conversational.
+Key Flowise nodes include:
 
-This process ensures the assistant prioritizes retrieved knowledge over assumptions, reducing hallucinations and improving trust.
+- **Tool Agent**: Central decision-maker for actions.
+- **Buffer Window Memory**: Manages recent conversation context (size: 50).
+- **Retriever Tool**: Fetches knowledge from the vector store.
+- **Document Store**: Pinecone vector database.
+- **ChatOpenAI**: GPT-4o for response generation.
+- **Follow-Up Prompt Generator**: GPT-4o-mini for suggestions.
+- **OpenAI Whisper**: Speech-to-text conversion.
 
-🔗 Node Interaction & Workflow Overview
+![Speech-to-Text Integration](screenshots/speech-text.png)
 
-The main Flowise nodes work together as follows:
+### Design Philosophy
 
-Tool Agent
-Acts as the central decision-maker, determining when to retrieve documents, use tools, or answer directly.
+- Accuracy over speculation
+- Transparency in information sourcing
+- Clear separation of search, retrieval, and generation
+- User trust through explainable answers
 
-Buffer Window Memory (Size: 50)
-Maintains conversational context across recent messages, enabling coherent multi-turn interactions and better follow-up handling.
+## Technology Stack
 
-Retriever Tool
-Interfaces with the vector store to fetch relevant knowledge base content for RAG-based responses.
+| Component          | Technology              |
+|--------------------|-------------------------|
+| Orchestration      | Flowise                 |
+| Primary LLM        | GPT-4o                  |
+| Follow-ups         | GPT-4o-mini             |
+| Embeddings         | text-embedding-3-small  |
+| Vector Database    | Pinecone                |
+| Speech-to-Text     | OpenAI Whisper          |
+| Memory             | Buffer Window (50)      |
 
-Document Store (Vector Store – Pinecone)
-Stores and retrieves embedded document chunks used to ground answers.
+## Usage
 
-ChatOpenAI (GPT-4o)
-Generates the final user-facing responses, combining reasoning, retrieved knowledge, and conversation history.
+### Live Chatbot
 
-Follow-Up Prompt Generator (GPT-4o-mini)
-Suggests short, relevant follow-up questions to guide users and reduce confusion.
+Interact with the assistant on [TravelNestHub](https://travelnesthub.com) for:
 
-OpenAI Whisper
-Converts multilingual voice input into text, enabling speech-based interaction.
+- Travel assistance and guidance
+- Flight and travel tool inquiries
+- Affiliate booking process explanations
+- Voice input and follow-up suggestions
+- Multilingual conversations
 
-![Chatflow](screenshots/speech-text.png)
+### Demo (Backend)
 
-🎯 Design Philosophy
+For development and testing, view the Flowise chatflows at [Flowise Demo](https://flowiseai-automate.onrender.com/chatflows).
 
-The TravelNestHub Assistant is built with the following principles:
+**Note**: This is for technical review; production experience is on TravelNestHub.com.
 
-Accuracy over speculation
+## Deployment
 
-Transparency in how information is sourced
+The assistant is deployed on Render. For local development or custom deployment:
 
-Clear separation between search, retrieval, and generation
+1. Clone the repository.
+2. Set up required API keys (OpenAI, Pinecone).
+3. Import the chatflow JSON into Flowise.
+4. Configure environment variables.
+5. Deploy via Render or preferred platform.
 
-User trust through grounded, explainable answers
+Refer to Flowise documentation for detailed setup.
 
-Together, these components create a scalable, reliable, and intelligent travel assistant capable of handling both casual inquiries and research-driven questions with confidence.
+## Contributing
 
-🔗 Live Chatbot
+Contributions are welcome! Please:
 
-The TravelNestHub Assistant is live and fully integrated on:
+1. Fork the repository.
+2. Create a feature branch.
+3. Submit a pull request with a clear description.
 
-👉 https://travelnesthub.com
+For major changes, open an issue first to discuss.
 
-Visitors can interact with the chatbot directly on the website to:
+## License
 
-Get travel assistance and guidance
-
-Ask questions about flights and travel tools
-
-Understand affiliate booking processes
-
-Use voice input and receive smart follow-up suggestions
-
-Try multiple languages
-
-🧪 Flowise Chatflow Demo (Backend)
-
-For development, testing, and demonstration purposes, the underlying Flowise chatflows can be viewed here:
-
-👉 https://flowiseai-automate.onrender.com/chatflows
-
-⚠️ Note: This page is intended for technical review and testing.
-The production chatbot experience is available on TravelNestHub.com.
-
-🛠️ Technology Stack
-Component	Technology
-Orchestration	Flowise
-LLM (Primary)	GPT-4o
-Follow-ups	GPT-4o-mini
-Embeddings	text-embedding-3-small
-Vector DB	Pinecone
-Speech-to-Text	OpenAI Whisper
-Memory	Buffer Window (50)
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
